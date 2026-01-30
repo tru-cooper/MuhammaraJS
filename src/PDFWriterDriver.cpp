@@ -66,57 +66,57 @@ PDFWriterDriver::~PDFWriterDriver()
 
 DEF_SUBORDINATE_INIT(PDFWriterDriver::Init)
 {
-	CREATE_ISOLATE_CONTEXT;
+    CREATE_ISOLATE_CONTEXT;
 
-	Local<FunctionTemplate> t = NEW_FUNCTION_TEMPLATE_EXTERNAL(New);
+    Local<FunctionTemplate> t = NEW_FUNCTION_TEMPLATE_EXTERNAL(New);
 
-	t->SetClassName(NEW_STRING("PDFWriter"));
-	t->InstanceTemplate()->SetInternalFieldCount(1);
+    t->SetClassName(NEW_STRING("PDFWriter"));
+    t->InstanceTemplate()->SetInternalFieldCount(1);
 
-	SET_PROTOTYPE_METHOD(t, "end", End);
-	SET_PROTOTYPE_METHOD(t, "createPage", CreatePage);
-	SET_PROTOTYPE_METHOD(t, "writePage", WritePage);
-	SET_PROTOTYPE_METHOD(t, "writePageAndReturnID", WritePageAndReturnID);
-	SET_PROTOTYPE_METHOD(t, "startPageContentContext", StartPageContentContext);
-	SET_PROTOTYPE_METHOD(t, "pausePageContentContext", PausePageContentContext);
-	SET_PROTOTYPE_METHOD(t, "createFormXObject", CreateFormXObject);
-	SET_PROTOTYPE_METHOD(t, "endFormXObject", EndFormXObject);
-	SET_PROTOTYPE_METHOD(t, "createFormXObjectFromJPG", CreateformXObjectFromJPG);
-	SET_PROTOTYPE_METHOD(t, "getFontForFile", GetFontForFile);
-	SET_PROTOTYPE_METHOD(t, "attachURLLinktoCurrentPage", AttachURLLinktoCurrentPage);
-	SET_PROTOTYPE_METHOD(t, "shutdown", Shutdown);
-	SET_PROTOTYPE_METHOD(t, "createFormXObjectFromTIFF", CreateFormXObjectFromTIFF);
-	SET_PROTOTYPE_METHOD(t, "createImageXObjectFromJPG", CreateImageXObjectFromJPG);
-	SET_PROTOTYPE_METHOD(t, "createFormXObjectFromPNG", CreateFormXObjectFromPNG);
-	SET_PROTOTYPE_METHOD(t, "retrieveJPGImageInformation", RetrieveJPGImageInformation);
-	SET_PROTOTYPE_METHOD(t, "getObjectsContext", GetObjectsContext);
-	SET_PROTOTYPE_METHOD(t, "getDocumentContext", GetDocumentContext);
-	SET_PROTOTYPE_METHOD(t, "appendPDFPagesFromPDF", AppendPDFPagesFromPDF);
-	SET_PROTOTYPE_METHOD(t, "mergePDFPagesToPage", MergePDFPagesToPage);
-	SET_PROTOTYPE_METHOD(t, "createPDFCopyingContext", CreatePDFCopyingContext);
-	SET_PROTOTYPE_METHOD(t, "createFormXObjectsFromPDF", CreateFormXObjectsFromPDF);
-	SET_PROTOTYPE_METHOD(t, "createPDFCopyingContextForModifiedFile", CreatePDFCopyingContextForModifiedFile);
-	SET_PROTOTYPE_METHOD(t, "createPDFTextString", CreatePDFTextString);
-	SET_PROTOTYPE_METHOD(t, "createPDFDate", CreatePDFDate);
-	SET_PROTOTYPE_METHOD(t, "getImageDimensions", GetImageDimensions);
-	SET_PROTOTYPE_METHOD(t, "getImagePagesCount", GetImagePagesCount);
-	SET_PROTOTYPE_METHOD(t, "getImageType", GetImageType);
-	SET_PROTOTYPE_METHOD(t, "getModifiedFileParser", GetModifiedFileParser);
-	SET_PROTOTYPE_METHOD(t, "getModifiedInputFile", GetModifiedInputFile);
-	SET_PROTOTYPE_METHOD(t, "getOutputFile", GetOutputFile);
-	SET_PROTOTYPE_METHOD(t, "registerAnnotationReferenceForNextPageWrite", RegisterAnnotationReferenceForNextPageWrite);
+    SET_PROTOTYPE_METHOD(t, "end", End);
+    SET_PROTOTYPE_METHOD(t, "createPage", CreatePage);
+    SET_PROTOTYPE_METHOD(t, "writePage", WritePage);
+    SET_PROTOTYPE_METHOD(t, "writePageAndReturnID", WritePageAndReturnID);
+    SET_PROTOTYPE_METHOD(t, "startPageContentContext", StartPageContentContext);
+    SET_PROTOTYPE_METHOD(t, "pausePageContentContext", PausePageContentContext);
+    SET_PROTOTYPE_METHOD(t, "createFormXObject", CreateFormXObject);
+    SET_PROTOTYPE_METHOD(t, "endFormXObject", EndFormXObject);
+    SET_PROTOTYPE_METHOD(t, "createFormXObjectFromJPG", CreateformXObjectFromJPG);
+    SET_PROTOTYPE_METHOD(t, "getFontForFile", GetFontForFile);
+    SET_PROTOTYPE_METHOD(t, "attachURLLinktoCurrentPage", AttachURLLinktoCurrentPage);
+    SET_PROTOTYPE_METHOD(t, "shutdown", Shutdown);
+    SET_PROTOTYPE_METHOD(t, "createFormXObjectFromTIFF", CreateFormXObjectFromTIFF);
+    SET_PROTOTYPE_METHOD(t, "createImageXObjectFromJPG", CreateImageXObjectFromJPG);
+    SET_PROTOTYPE_METHOD(t, "createFormXObjectFromPNG", CreateFormXObjectFromPNG);
+    SET_PROTOTYPE_METHOD(t, "retrieveJPGImageInformation", RetrieveJPGImageInformation);
+    SET_PROTOTYPE_METHOD(t, "getObjectsContext", GetObjectsContext);
+    SET_PROTOTYPE_METHOD(t, "getDocumentContext", GetDocumentContext);
+    SET_PROTOTYPE_METHOD(t, "appendPDFPagesFromPDF", AppendPDFPagesFromPDF);
+    SET_PROTOTYPE_METHOD(t, "mergePDFPagesToPage", MergePDFPagesToPage);
+    SET_PROTOTYPE_METHOD(t, "createPDFCopyingContext", CreatePDFCopyingContext);
+    SET_PROTOTYPE_METHOD(t, "createFormXObjectsFromPDF", CreateFormXObjectsFromPDF);
+    SET_PROTOTYPE_METHOD(t, "createPDFCopyingContextForModifiedFile", CreatePDFCopyingContextForModifiedFile);
+    SET_PROTOTYPE_METHOD(t, "createPDFTextString", CreatePDFTextString);
+    SET_PROTOTYPE_METHOD(t, "createPDFDate", CreatePDFDate);
+    SET_PROTOTYPE_METHOD(t, "getImageDimensions", GetImageDimensions);
+    SET_PROTOTYPE_METHOD(t, "getImagePagesCount", GetImagePagesCount);
+    SET_PROTOTYPE_METHOD(t, "getImageType", GetImageType);
+    SET_PROTOTYPE_METHOD(t, "getModifiedFileParser", GetModifiedFileParser);
+    SET_PROTOTYPE_METHOD(t, "getModifiedInputFile", GetModifiedInputFile);
+    SET_PROTOTYPE_METHOD(t, "getOutputFile", GetOutputFile);
+    SET_PROTOTYPE_METHOD(t, "registerAnnotationReferenceForNextPageWrite", RegisterAnnotationReferenceForNextPageWrite);
     SET_PROTOTYPE_METHOD(t, "requireCatalogUpdate", RequireCatalogUpdate);
     SET_CONSTRUCTOR_EXPORT("PDFWriter", t);
 
     // save in factory
-	EXPOSE_EXTERNAL_FOR_INIT(ConstructorsHolder, holder)
+    EXPOSE_EXTERNAL_FOR_INIT(ConstructorsHolder, holder)
     SET_CONSTRUCTOR(holder->PDFWriter_constructor, t);
 }
 
 METHOD_RETURN_TYPE PDFWriterDriver::New(const ARGS_TYPE& args)
 {
     CREATE_ISOLATE_CONTEXT;
-	CREATE_ESCAPABLE_SCOPE;
+    CREATE_ESCAPABLE_SCOPE;
     EXPOSE_EXTERNAL_ARGS(ConstructorsHolder, externalHolder)
 
     PDFWriterDriver* pdfWriter = new PDFWriterDriver();
@@ -124,13 +124,13 @@ METHOD_RETURN_TYPE PDFWriterDriver::New(const ARGS_TYPE& args)
     pdfWriter->holder = externalHolder;
     pdfWriter->Wrap(args.This());
 
-	SET_FUNCTION_RETURN_VALUE(args.This())
+    SET_FUNCTION_RETURN_VALUE(args.This())
 }
 
 METHOD_RETURN_TYPE PDFWriterDriver::End(const ARGS_TYPE& args)
 {
     CREATE_ISOLATE_CONTEXT;
-	CREATE_ESCAPABLE_SCOPE;
+    CREATE_ESCAPABLE_SCOPE;
 
     PDFWriterDriver* pdfWriter = ObjectWrap::Unwrap<PDFWriterDriver>(args.This());
 
@@ -151,8 +151,8 @@ METHOD_RETURN_TYPE PDFWriterDriver::End(const ARGS_TYPE& args)
 
     if(status != PDFHummus::eSuccess)
     {
-		THROW_EXCEPTION("Unable to end PDF");
-		SET_FUNCTION_RETURN_VALUE(UNDEFINED)
+        THROW_EXCEPTION("Unable to end PDF");
+        SET_FUNCTION_RETURN_VALUE(UNDEFINED)
     }
 
     if(pdfWriter->mWriteStreamProxy)
@@ -175,7 +175,7 @@ METHOD_RETURN_TYPE PDFWriterDriver::End(const ARGS_TYPE& args)
 METHOD_RETURN_TYPE PDFWriterDriver::CreatePage(const ARGS_TYPE& args)
 {
     CREATE_ISOLATE_CONTEXT;
-	CREATE_ESCAPABLE_SCOPE;
+    CREATE_ESCAPABLE_SCOPE;
     PDFWriterDriver* pdfWriter = ObjectWrap::Unwrap<PDFWriterDriver>(args.This());
 
     SET_FUNCTION_RETURN_VALUE(pdfWriter->holder->GetNewPDFPage(args))
@@ -185,7 +185,7 @@ METHOD_RETURN_TYPE PDFWriterDriver::CreatePage(const ARGS_TYPE& args)
 METHOD_RETURN_TYPE PDFWriterDriver::WritePage(const ARGS_TYPE& args)
 {
     CREATE_ISOLATE_CONTEXT;
-	CREATE_ESCAPABLE_SCOPE;
+    CREATE_ESCAPABLE_SCOPE;
 
     WritePageAndReturnID(args);
 
@@ -196,27 +196,27 @@ METHOD_RETURN_TYPE PDFWriterDriver::WritePage(const ARGS_TYPE& args)
 METHOD_RETURN_TYPE PDFWriterDriver::WritePageAndReturnID(const ARGS_TYPE& args)
 {
     CREATE_ISOLATE_CONTEXT;
-	CREATE_ESCAPABLE_SCOPE;
+    CREATE_ESCAPABLE_SCOPE;
 
     PDFWriterDriver* pdfWriter = ObjectWrap::Unwrap<PDFWriterDriver>(args.This());
 
-	if (args.Length() != 1 || !pdfWriter->holder->IsPDFPageInstance(args[0])) {
-		THROW_EXCEPTION("Wrong arguments, provide a page as the single parameter");
-		SET_FUNCTION_RETURN_VALUE(UNDEFINED)
-	}
+    if (args.Length() != 1 || !pdfWriter->holder->IsPDFPageInstance(args[0])) {
+        THROW_EXCEPTION("Wrong arguments, provide a page as the single parameter");
+        SET_FUNCTION_RETURN_VALUE(UNDEFINED)
+    }
 
     PDFPageDriver* pageDriver = ObjectWrap::Unwrap<PDFPageDriver>(args[0]->TO_OBJECT());
     if(!pageDriver)
     {
-		THROW_EXCEPTION("Wrong arguments, provide a page as the single parameter");
-		SET_FUNCTION_RETURN_VALUE(UNDEFINED)
+        THROW_EXCEPTION("Wrong arguments, provide a page as the single parameter");
+        SET_FUNCTION_RETURN_VALUE(UNDEFINED)
     }
 
     if(pageDriver->ContentContext &&
        (pdfWriter->mPDFWriter.EndPageContentContext(pageDriver->ContentContext) != PDFHummus::eSuccess))
     {
-		THROW_EXCEPTION("Unable to finalize page context");
-		SET_FUNCTION_RETURN_VALUE(UNDEFINED)
+        THROW_EXCEPTION("Unable to finalize page context");
+        SET_FUNCTION_RETURN_VALUE(UNDEFINED)
     }
     pageDriver->ContentContext = NULL;
 
@@ -224,8 +224,8 @@ METHOD_RETURN_TYPE PDFWriterDriver::WritePageAndReturnID(const ARGS_TYPE& args)
 
     if(result.first != PDFHummus::eSuccess)
     {
-		THROW_EXCEPTION("Unable to write page");
-		SET_FUNCTION_RETURN_VALUE(UNDEFINED)
+        THROW_EXCEPTION("Unable to write page");
+        SET_FUNCTION_RETURN_VALUE(UNDEFINED)
     }
 
     SET_FUNCTION_RETURN_VALUE(NEW_NUMBER(result.second))
@@ -235,20 +235,20 @@ METHOD_RETURN_TYPE PDFWriterDriver::WritePageAndReturnID(const ARGS_TYPE& args)
 METHOD_RETURN_TYPE PDFWriterDriver::StartPageContentContext(const ARGS_TYPE& args)
 {
     CREATE_ISOLATE_CONTEXT;
-	CREATE_ESCAPABLE_SCOPE;
+    CREATE_ESCAPABLE_SCOPE;
 
     PDFWriterDriver* pdfWriter = ObjectWrap::Unwrap<PDFWriterDriver>(args.This());
 
-	if (args.Length() != 1 || !pdfWriter->holder->IsPDFPageInstance(args[0])) {
-		THROW_EXCEPTION("Wrong arguments, provide a page as the single parameter");
-		SET_FUNCTION_RETURN_VALUE(UNDEFINED)
-	}
+    if (args.Length() != 1 || !pdfWriter->holder->IsPDFPageInstance(args[0])) {
+        THROW_EXCEPTION("Wrong arguments, provide a page as the single parameter");
+        SET_FUNCTION_RETURN_VALUE(UNDEFINED)
+    }
 
     PDFPageDriver* pageDriver = ObjectWrap::Unwrap<PDFPageDriver>(args[0]->TO_OBJECT());
     if(!pageDriver)
     {
-		THROW_EXCEPTION("Wrong arguments, provide a page as the single parameter");
-		SET_FUNCTION_RETURN_VALUE(UNDEFINED)
+        THROW_EXCEPTION("Wrong arguments, provide a page as the single parameter");
+        SET_FUNCTION_RETURN_VALUE(UNDEFINED)
     }
 
 
@@ -266,26 +266,26 @@ METHOD_RETURN_TYPE PDFWriterDriver::StartPageContentContext(const ARGS_TYPE& arg
 METHOD_RETURN_TYPE PDFWriterDriver::PausePageContentContext(const ARGS_TYPE& args)
 {
     CREATE_ISOLATE_CONTEXT;
-	CREATE_ESCAPABLE_SCOPE;
+    CREATE_ESCAPABLE_SCOPE;
 
     PDFWriterDriver* pdfWriter = ObjectWrap::Unwrap<PDFWriterDriver>(args.This());
 
-	if (args.Length() != 1 || !pdfWriter->holder->IsPageContentContextInstance(args[0])) {
-		THROW_EXCEPTION("Wrong arguments, provide a page context as the single parameter");
-		SET_FUNCTION_RETURN_VALUE(UNDEFINED)
-	}
+    if (args.Length() != 1 || !pdfWriter->holder->IsPageContentContextInstance(args[0])) {
+        THROW_EXCEPTION("Wrong arguments, provide a page context as the single parameter");
+        SET_FUNCTION_RETURN_VALUE(UNDEFINED)
+    }
 
     PageContentContextDriver* pageContextDriver = ObjectWrap::Unwrap<PageContentContextDriver>(args[0]->TO_OBJECT());
     if(!pageContextDriver)
     {
-		THROW_EXCEPTION("Wrong arguments, provide a page context as the single parameter");
-		SET_FUNCTION_RETURN_VALUE(UNDEFINED)
+        THROW_EXCEPTION("Wrong arguments, provide a page context as the single parameter");
+        SET_FUNCTION_RETURN_VALUE(UNDEFINED)
     }
 
     if(!pageContextDriver->ContentContext)
     {
-		THROW_EXCEPTION("paused context not initialized, please create one using pdfWriter.startPageContentContext");
-		SET_FUNCTION_RETURN_VALUE(UNDEFINED)
+        THROW_EXCEPTION("paused context not initialized, please create one using pdfWriter.startPageContentContext");
+        SET_FUNCTION_RETURN_VALUE(UNDEFINED)
     }
 
     pdfWriter->mPDFWriter.PausePageContentContext(pageContextDriver->ContentContext);
@@ -296,13 +296,13 @@ METHOD_RETURN_TYPE PDFWriterDriver::PausePageContentContext(const ARGS_TYPE& arg
 METHOD_RETURN_TYPE PDFWriterDriver::CreateFormXObject(const ARGS_TYPE& args)
 {
     CREATE_ISOLATE_CONTEXT;
-	CREATE_ESCAPABLE_SCOPE;
+    CREATE_ESCAPABLE_SCOPE;
 
     if((args.Length() != 4  && args.Length() != 5) || !args[0]->IsNumber() || !args[1]->IsNumber() || !args[2]->IsNumber() || !args[3]->IsNumber()
         || (args.Length() == 5 && !args[4]->IsNumber()))
     {
-		THROW_EXCEPTION("wrong arguments, pass 4 coordinates of the form rectangle and an optional 5th agument which is the forward reference ID");
-		SET_FUNCTION_RETURN_VALUE(UNDEFINED)
+        THROW_EXCEPTION("wrong arguments, pass 4 coordinates of the form rectangle and an optional 5th agument which is the forward reference ID");
+        SET_FUNCTION_RETURN_VALUE(UNDEFINED)
     }
 
     PDFWriterDriver* pdfWriter = ObjectWrap::Unwrap<PDFWriterDriver>(args.This());
@@ -327,20 +327,20 @@ METHOD_RETURN_TYPE PDFWriterDriver::CreateFormXObject(const ARGS_TYPE& args)
 METHOD_RETURN_TYPE PDFWriterDriver::EndFormXObject(const ARGS_TYPE& args)
 {
     CREATE_ISOLATE_CONTEXT;
-	CREATE_ESCAPABLE_SCOPE;
+    CREATE_ESCAPABLE_SCOPE;
 
     PDFWriterDriver* pdfWriter = ObjectWrap::Unwrap<PDFWriterDriver>(args.This());
 
-	if (args.Length() != 1 || !pdfWriter->holder->IsFormXObjectInstance(args[0])) {
-		THROW_EXCEPTION("Wrong arguments, provide a form as the single parameter");
-		SET_FUNCTION_RETURN_VALUE(UNDEFINED)
-	}
+    if (args.Length() != 1 || !pdfWriter->holder->IsFormXObjectInstance(args[0])) {
+        THROW_EXCEPTION("Wrong arguments, provide a form as the single parameter");
+        SET_FUNCTION_RETURN_VALUE(UNDEFINED)
+    }
 
     FormXObjectDriver* formContextDriver = ObjectWrap::Unwrap<FormXObjectDriver>(args[0]->TO_OBJECT());
     if(!formContextDriver)
     {
-		THROW_EXCEPTION("Wrong arguments, provide a form as the single parameter");
-		SET_FUNCTION_RETURN_VALUE(UNDEFINED)
+        THROW_EXCEPTION("Wrong arguments, provide a form as the single parameter");
+        SET_FUNCTION_RETURN_VALUE(UNDEFINED)
     }
 
     pdfWriter->mPDFWriter.EndFormXObject(formContextDriver->FormXObject);
@@ -354,12 +354,12 @@ METHOD_RETURN_TYPE PDFWriterDriver::EndFormXObject(const ARGS_TYPE& args)
 METHOD_RETURN_TYPE PDFWriterDriver::CreateformXObjectFromJPG(const ARGS_TYPE& args)
 {
     CREATE_ISOLATE_CONTEXT;
-	CREATE_ESCAPABLE_SCOPE;
+    CREATE_ESCAPABLE_SCOPE;
 
     if((args.Length() != 1  && args.Length() != 2 ) || (!args[0]->IsString() && !args[0]->IsObject()) || (args.Length() == 2 && !args[1]->IsNumber()))
     {
-		THROW_EXCEPTION("wrong arguments, pass 1 argument that is the path to the image or an image stream. Optionally pass an object ID for a forward reference image");
-		SET_FUNCTION_RETURN_VALUE(UNDEFINED)
+        THROW_EXCEPTION("wrong arguments, pass 1 argument that is the path to the image or an image stream. Optionally pass an object ID for a forward reference image");
+        SET_FUNCTION_RETURN_VALUE(UNDEFINED)
     }
 
     PDFWriterDriver* pdfWriter = ObjectWrap::Unwrap<PDFWriterDriver>(args.This());
@@ -385,8 +385,8 @@ METHOD_RETURN_TYPE PDFWriterDriver::CreateformXObjectFromJPG(const ARGS_TYPE& ar
     }
     if(!formXObject)
     {
-		THROW_EXCEPTION("unable to create form xobject. verify that the target is an existing jpg file/stream");
-		SET_FUNCTION_RETURN_VALUE(UNDEFINED)
+        THROW_EXCEPTION("unable to create form xobject. verify that the target is an existing jpg file/stream");
+        SET_FUNCTION_RETURN_VALUE(UNDEFINED)
     }
 
     Local<Value> newInstance = pdfWriter->holder->GetNewFormXObject(args);
@@ -397,13 +397,13 @@ METHOD_RETURN_TYPE PDFWriterDriver::CreateformXObjectFromJPG(const ARGS_TYPE& ar
 METHOD_RETURN_TYPE PDFWriterDriver::RetrieveJPGImageInformation(const ARGS_TYPE& args)
 {
     CREATE_ISOLATE_CONTEXT;
-	CREATE_ESCAPABLE_SCOPE;
+    CREATE_ESCAPABLE_SCOPE;
 
     if(args.Length() != 1  ||
        !args[0]->IsString())
     {
-		THROW_EXCEPTION("wrong arguments, pass 1 argument that is the path to the image");
-		SET_FUNCTION_RETURN_VALUE(UNDEFINED)
+        THROW_EXCEPTION("wrong arguments, pass 1 argument that is the path to the image");
+        SET_FUNCTION_RETURN_VALUE(UNDEFINED)
     }
 
     PDFWriterDriver* pdfWriter = ObjectWrap::Unwrap<PDFWriterDriver>(args.This());
@@ -411,34 +411,34 @@ METHOD_RETURN_TYPE PDFWriterDriver::RetrieveJPGImageInformation(const ARGS_TYPE&
 
     if(!info.first)
     {
-		THROW_EXCEPTION("unable to retrieve image information");
-		SET_FUNCTION_RETURN_VALUE(UNDEFINED)
+        THROW_EXCEPTION("unable to retrieve image information");
+        SET_FUNCTION_RETURN_VALUE(UNDEFINED)
     }
 
     Local<Object> result = NEW_OBJECT;
 
-	result->Set(GET_CURRENT_CONTEXT, NEW_SYMBOL("samplesWidth"), NEW_INTEGER((int)info.second.SamplesWidth));
-	result->Set(GET_CURRENT_CONTEXT, NEW_SYMBOL("samplesHeight"), NEW_INTEGER((int)info.second.SamplesHeight));
-	result->Set(GET_CURRENT_CONTEXT, NEW_SYMBOL("colorComponentsCount"), NEW_INTEGER(info.second.ColorComponentsCount));
-	result->Set(GET_CURRENT_CONTEXT, NEW_SYMBOL("JFIFInformationExists"), NEW_BOOLEAN(info.second.JFIFInformationExists));
+    result->Set(GET_CURRENT_CONTEXT, NEW_SYMBOL("samplesWidth"), NEW_INTEGER((int)info.second.SamplesWidth));
+    result->Set(GET_CURRENT_CONTEXT, NEW_SYMBOL("samplesHeight"), NEW_INTEGER((int)info.second.SamplesHeight));
+    result->Set(GET_CURRENT_CONTEXT, NEW_SYMBOL("colorComponentsCount"), NEW_INTEGER(info.second.ColorComponentsCount));
+    result->Set(GET_CURRENT_CONTEXT, NEW_SYMBOL("JFIFInformationExists"), NEW_BOOLEAN(info.second.JFIFInformationExists));
     if(info.second.JFIFInformationExists)
     {
-		result->Set(GET_CURRENT_CONTEXT, NEW_SYMBOL("JFIFUnit"), NEW_INTEGER(info.second.JFIFUnit));
-		result->Set(GET_CURRENT_CONTEXT, NEW_SYMBOL("JFIFXDensity"), NEW_NUMBER(info.second.JFIFXDensity));
-		result->Set(GET_CURRENT_CONTEXT, NEW_SYMBOL("JFIFYDensity"), NEW_NUMBER(info.second.JFIFYDensity));
+        result->Set(GET_CURRENT_CONTEXT, NEW_SYMBOL("JFIFUnit"), NEW_INTEGER(info.second.JFIFUnit));
+        result->Set(GET_CURRENT_CONTEXT, NEW_SYMBOL("JFIFXDensity"), NEW_NUMBER(info.second.JFIFXDensity));
+        result->Set(GET_CURRENT_CONTEXT, NEW_SYMBOL("JFIFYDensity"), NEW_NUMBER(info.second.JFIFYDensity));
     }
-	result->Set(GET_CURRENT_CONTEXT, NEW_SYMBOL("ExifInformationExists"), NEW_BOOLEAN(info.second.ExifInformationExists));
+    result->Set(GET_CURRENT_CONTEXT, NEW_SYMBOL("ExifInformationExists"), NEW_BOOLEAN(info.second.ExifInformationExists));
     if(info.second.ExifInformationExists)
     {
-		result->Set(GET_CURRENT_CONTEXT, NEW_SYMBOL("ExifUnit"), NEW_INTEGER(info.second.ExifUnit));
-		result->Set(GET_CURRENT_CONTEXT, NEW_SYMBOL("ExifXDensity"), NEW_NUMBER(info.second.ExifXDensity));
-		result->Set(GET_CURRENT_CONTEXT, NEW_SYMBOL("ExifYDensity"), NEW_NUMBER(info.second.ExifYDensity));
+        result->Set(GET_CURRENT_CONTEXT, NEW_SYMBOL("ExifUnit"), NEW_INTEGER(info.second.ExifUnit));
+        result->Set(GET_CURRENT_CONTEXT, NEW_SYMBOL("ExifXDensity"), NEW_NUMBER(info.second.ExifXDensity));
+        result->Set(GET_CURRENT_CONTEXT, NEW_SYMBOL("ExifYDensity"), NEW_NUMBER(info.second.ExifYDensity));
     }
-	result->Set(GET_CURRENT_CONTEXT, NEW_SYMBOL("PhotoshopInformationExists"), NEW_BOOLEAN(info.second.PhotoshopInformationExists));
+    result->Set(GET_CURRENT_CONTEXT, NEW_SYMBOL("PhotoshopInformationExists"), NEW_BOOLEAN(info.second.PhotoshopInformationExists));
     if(info.second.PhotoshopInformationExists)
     {
-		result->Set(GET_CURRENT_CONTEXT, NEW_SYMBOL("PhotoshopXDensity"), NEW_NUMBER(info.second.PhotoshopXDensity));
-		result->Set(GET_CURRENT_CONTEXT, NEW_SYMBOL("PhotoshopYDensity"), NEW_NUMBER(info.second.PhotoshopYDensity));
+        result->Set(GET_CURRENT_CONTEXT, NEW_SYMBOL("PhotoshopXDensity"), NEW_NUMBER(info.second.PhotoshopXDensity));
+        result->Set(GET_CURRENT_CONTEXT, NEW_SYMBOL("PhotoshopYDensity"), NEW_NUMBER(info.second.PhotoshopYDensity));
     }
 
     SET_FUNCTION_RETURN_VALUE(result)
@@ -447,12 +447,12 @@ METHOD_RETURN_TYPE PDFWriterDriver::RetrieveJPGImageInformation(const ARGS_TYPE&
 METHOD_RETURN_TYPE PDFWriterDriver::CreateFormXObjectFromPNG(const ARGS_TYPE& args)
 {
     CREATE_ISOLATE_CONTEXT;
-	CREATE_ESCAPABLE_SCOPE;
+    CREATE_ESCAPABLE_SCOPE;
 
     if((args.Length() != 1  && args.Length() != 2 ) || (!args[0]->IsString() && !args[0]->IsObject()) || (args.Length() == 2 && !args[1]->IsNumber()))
     {
-		THROW_EXCEPTION("wrong arguments, pass 1 argument that is the path to the image or an image stream. Optionally pass an object ID for a forward reference image");
-		SET_FUNCTION_RETURN_VALUE(UNDEFINED)
+        THROW_EXCEPTION("wrong arguments, pass 1 argument that is the path to the image or an image stream. Optionally pass an object ID for a forward reference image");
+        SET_FUNCTION_RETURN_VALUE(UNDEFINED)
     }
 
     PDFWriterDriver* pdfWriter = ObjectWrap::Unwrap<PDFWriterDriver>(args.This());
@@ -478,8 +478,8 @@ METHOD_RETURN_TYPE PDFWriterDriver::CreateFormXObjectFromPNG(const ARGS_TYPE& ar
     }
     if(!formXObject)
     {
-		THROW_EXCEPTION("unable to create form xobject. verify that the target is an existing png file/stream");
-		SET_FUNCTION_RETURN_VALUE(UNDEFINED)
+        THROW_EXCEPTION("unable to create form xobject. verify that the target is an existing png file/stream");
+        SET_FUNCTION_RETURN_VALUE(UNDEFINED)
     }
 
     Local<Value> newInstance = pdfWriter->holder->GetNewFormXObject(args);
@@ -490,15 +490,15 @@ METHOD_RETURN_TYPE PDFWriterDriver::CreateFormXObjectFromPNG(const ARGS_TYPE& ar
 METHOD_RETURN_TYPE PDFWriterDriver::GetFontForFile(const ARGS_TYPE& args)
 {
     CREATE_ISOLATE_CONTEXT;
-	CREATE_ESCAPABLE_SCOPE;
+    CREATE_ESCAPABLE_SCOPE;
 
     if(args.Length() < 1 ||
         !args[0]->IsString() ||
                 (args.Length() == 2 && !args[1]->IsString() && !args[1]->IsNumber()) ||
                 (args.Length() == 3 && !args[1]->IsString() && !args[2]->IsNumber()))
     {
-		THROW_EXCEPTION("wrong arguments, pass 1 argument that is the path to the font file, with option to a 2nd parameter for another path in case of type 1 font. another optional argument may follow with font index in case of font packages (TTC, DFont)");
-		SET_FUNCTION_RETURN_VALUE(UNDEFINED)
+        THROW_EXCEPTION("wrong arguments, pass 1 argument that is the path to the font file, with option to a 2nd parameter for another path in case of type 1 font. another optional argument may follow with font index in case of font packages (TTC, DFont)");
+        SET_FUNCTION_RETURN_VALUE(UNDEFINED)
     }
 
     PDFWriterDriver* pdfWriter = ObjectWrap::Unwrap<PDFWriterDriver>(args.This());
@@ -527,8 +527,8 @@ METHOD_RETURN_TYPE PDFWriterDriver::GetFontForFile(const ARGS_TYPE& args)
 
     if(!usedFont)
     {
-		THROW_EXCEPTION("unable to create font object. verify that the target is an existing and supported font type (ttf,otf,type1,dfont,ttc)");
-		SET_FUNCTION_RETURN_VALUE(UNDEFINED)
+        THROW_EXCEPTION("unable to create font object. verify that the target is an existing and supported font type (ttf,otf,type1,dfont,ttc)");
+        SET_FUNCTION_RETURN_VALUE(UNDEFINED)
     }
 
     Local<Value> newInstance = pdfWriter->holder->GetNewUsedFont(args);
@@ -539,7 +539,7 @@ METHOD_RETURN_TYPE PDFWriterDriver::GetFontForFile(const ARGS_TYPE& args)
 METHOD_RETURN_TYPE PDFWriterDriver::AttachURLLinktoCurrentPage(const ARGS_TYPE& args)
 {
     CREATE_ISOLATE_CONTEXT;
-	CREATE_ESCAPABLE_SCOPE;
+    CREATE_ESCAPABLE_SCOPE;
 
     if(args.Length() != 5 ||
         !args[0]->IsString() ||
@@ -548,8 +548,8 @@ METHOD_RETURN_TYPE PDFWriterDriver::AttachURLLinktoCurrentPage(const ARGS_TYPE& 
         !args[3]->IsNumber() ||
         !args[4]->IsNumber())
     {
-		THROW_EXCEPTION("wrong arguments, pass a url, and 4 numbers (left,bottom,right,top) for the rectangle valid for clicking");
-		SET_FUNCTION_RETURN_VALUE(UNDEFINED)
+        THROW_EXCEPTION("wrong arguments, pass a url, and 4 numbers (left,bottom,right,top) for the rectangle valid for clicking");
+        SET_FUNCTION_RETURN_VALUE(UNDEFINED)
     }
 
     PDFWriterDriver* pdfWriter = ObjectWrap::Unwrap<PDFWriterDriver>(args.This());
@@ -561,8 +561,8 @@ METHOD_RETURN_TYPE PDFWriterDriver::AttachURLLinktoCurrentPage(const ARGS_TYPE& 
                                                                              TO_NUMBER(args[4])->Value()));
     if(status != eSuccess)
     {
-		THROW_EXCEPTION("unable to attach link to current page. will happen if the input URL may not be encoded to ascii7");
-		SET_FUNCTION_RETURN_VALUE(UNDEFINED)
+        THROW_EXCEPTION("unable to attach link to current page. will happen if the input URL may not be encoded to ascii7");
+        SET_FUNCTION_RETURN_VALUE(UNDEFINED)
     }
 
     SET_FUNCTION_RETURN_VALUE(args.This())
@@ -572,13 +572,13 @@ METHOD_RETURN_TYPE PDFWriterDriver::AttachURLLinktoCurrentPage(const ARGS_TYPE& 
 METHOD_RETURN_TYPE PDFWriterDriver::Shutdown(const ARGS_TYPE& args)
 {
     CREATE_ISOLATE_CONTEXT;
-	CREATE_ESCAPABLE_SCOPE;
+    CREATE_ESCAPABLE_SCOPE;
 
     if(args.Length() != 1 ||
        !args[0]->IsString())
     {
-		THROW_EXCEPTION("wrong arguments, pass a path to save the state file to");
-		SET_FUNCTION_RETURN_VALUE(UNDEFINED)
+        THROW_EXCEPTION("wrong arguments, pass a path to save the state file to");
+        SET_FUNCTION_RETURN_VALUE(UNDEFINED)
     }
 
     PDFWriterDriver* pdfWriter = ObjectWrap::Unwrap<PDFWriterDriver>(args.This());
@@ -586,8 +586,8 @@ METHOD_RETURN_TYPE PDFWriterDriver::Shutdown(const ARGS_TYPE& args)
     EStatusCode status = pdfWriter->mPDFWriter.Shutdown(*UTF_8_VALUE(args[0]->TO_STRING()));
     if(status != eSuccess)
     {
-		THROW_EXCEPTION("unable to save state file. verify that path is not occupied");
-		SET_FUNCTION_RETURN_VALUE(UNDEFINED)
+        THROW_EXCEPTION("unable to save state file. verify that path is not occupied");
+        SET_FUNCTION_RETURN_VALUE(UNDEFINED)
     }
 
     SET_FUNCTION_RETURN_VALUE(args.This())
@@ -671,12 +671,12 @@ PDFHummus::EStatusCode PDFWriterDriver::ModifyPDF(Local<Object> inSourceStream,
 METHOD_RETURN_TYPE PDFWriterDriver::CreateFormXObjectFromTIFF(const ARGS_TYPE& args)
 {
     CREATE_ISOLATE_CONTEXT;
-	CREATE_ESCAPABLE_SCOPE;
+    CREATE_ESCAPABLE_SCOPE;
 
     if((args.Length() != 1 && args.Length() != 2) || (!args[0]->IsString() && !args[0]->IsObject()) || (args.Length() == 2 && !args[1]->IsObject() && !args[1]->IsNumber()))
     {
-		THROW_EXCEPTION("wrong arguments, pass 1 argument that is the path to the image, and optionally an options object or object ID");
-		SET_FUNCTION_RETURN_VALUE(UNDEFINED)
+        THROW_EXCEPTION("wrong arguments, pass 1 argument that is the path to the image, and optionally an options object or object ID");
+        SET_FUNCTION_RETURN_VALUE(UNDEFINED)
     }
 
     PDFWriterDriver* pdfWriter = ObjectWrap::Unwrap<PDFWriterDriver>(args.This());
@@ -744,8 +744,8 @@ METHOD_RETURN_TYPE PDFWriterDriver::CreateFormXObjectFromTIFF(const ARGS_TYPE& a
     }
     if(!formXObject)
     {
-		THROW_EXCEPTION("unable to create form xobject. verify that the target is an existing tiff file");
-		SET_FUNCTION_RETURN_VALUE(UNDEFINED)
+        THROW_EXCEPTION("unable to create form xobject. verify that the target is an existing tiff file");
+        SET_FUNCTION_RETURN_VALUE(UNDEFINED)
     }
 
     Local<Value> newInstance = pdfWriter->holder->GetNewFormXObject(args);
@@ -755,7 +755,7 @@ METHOD_RETURN_TYPE PDFWriterDriver::CreateFormXObjectFromTIFF(const ARGS_TYPE& a
 
 CMYKRGBColor PDFWriterDriver::colorFromArray(v8::Local<v8::Value> inArray)
 {
-	CREATE_ISOLATE_CONTEXT;
+    CREATE_ISOLATE_CONTEXT;
 
     if(inArray->TO_OBJECT()->Get(GET_CURRENT_CONTEXT, NEW_STRING("length")).ToLocalChecked()->TO_UINT32Value() == 4)
     {
@@ -783,12 +783,12 @@ CMYKRGBColor PDFWriterDriver::colorFromArray(v8::Local<v8::Value> inArray)
 METHOD_RETURN_TYPE PDFWriterDriver::CreateImageXObjectFromJPG(const ARGS_TYPE& args)
 {
     CREATE_ISOLATE_CONTEXT;
-	CREATE_ESCAPABLE_SCOPE;
+    CREATE_ESCAPABLE_SCOPE;
 
     if((args.Length() != 1 && args.Length() != 2) || (!args[0]->IsString() && !args[0]->IsObject()) || (args.Length() == 2 && !args[1]->IsNumber()))
     {
-		THROW_EXCEPTION("wrong arguments, pass 1 argument that is the path to the image. pass another optional argument of a forward reference object ID");
-		SET_FUNCTION_RETURN_VALUE(UNDEFINED)
+        THROW_EXCEPTION("wrong arguments, pass 1 argument that is the path to the image. pass another optional argument of a forward reference object ID");
+        SET_FUNCTION_RETURN_VALUE(UNDEFINED)
     }
 
     PDFWriterDriver* pdfWriter = ObjectWrap::Unwrap<PDFWriterDriver>(args.This());
@@ -814,8 +814,8 @@ METHOD_RETURN_TYPE PDFWriterDriver::CreateImageXObjectFromJPG(const ARGS_TYPE& a
     }
     if(!imageXObject)
     {
-		THROW_EXCEPTION("unable to create image xobject. verify that the target is an existing jpg file");
-		SET_FUNCTION_RETURN_VALUE(UNDEFINED)
+        THROW_EXCEPTION("unable to create image xobject. verify that the target is an existing jpg file");
+        SET_FUNCTION_RETURN_VALUE(UNDEFINED)
     }
 
     Local<Value> newInstance = pdfWriter->holder->GetNewImageXObject(args);
@@ -826,7 +826,7 @@ METHOD_RETURN_TYPE PDFWriterDriver::CreateImageXObjectFromJPG(const ARGS_TYPE& a
 METHOD_RETURN_TYPE PDFWriterDriver::GetObjectsContext(const ARGS_TYPE& args)
 {
     CREATE_ISOLATE_CONTEXT;
-	CREATE_ESCAPABLE_SCOPE;
+    CREATE_ESCAPABLE_SCOPE;
 
     PDFWriterDriver* pdfWriter = ObjectWrap::Unwrap<PDFWriterDriver>(args.This());
 
@@ -840,7 +840,7 @@ METHOD_RETURN_TYPE PDFWriterDriver::GetObjectsContext(const ARGS_TYPE& args)
 METHOD_RETURN_TYPE PDFWriterDriver::GetDocumentContext(const ARGS_TYPE& args)
 {
     CREATE_ISOLATE_CONTEXT;
-	CREATE_ESCAPABLE_SCOPE;
+    CREATE_ESCAPABLE_SCOPE;
 
     PDFWriterDriver* pdfWriter = ObjectWrap::Unwrap<PDFWriterDriver>(args.This());
 
@@ -855,15 +855,15 @@ METHOD_RETURN_TYPE PDFWriterDriver::GetDocumentContext(const ARGS_TYPE& args)
 METHOD_RETURN_TYPE PDFWriterDriver::AppendPDFPagesFromPDF(const ARGS_TYPE& args)
 {
     CREATE_ISOLATE_CONTEXT;
-	CREATE_ESCAPABLE_SCOPE;
+    CREATE_ESCAPABLE_SCOPE;
 
     if( (args.Length() < 1  && args.Length() > 2) ||
         (!args[0]->IsString() && !args[0]->IsObject()) ||
         (args.Length() >= 2 && !args[1]->IsObject())
        )
     {
-		THROW_EXCEPTION("wrong arguments, pass a path for file to append pages from or a stream object, optionally an options object");
-		SET_FUNCTION_RETURN_VALUE(UNDEFINED)
+        THROW_EXCEPTION("wrong arguments, pass a path for file to append pages from or a stream object, optionally an options object");
+        SET_FUNCTION_RETURN_VALUE(UNDEFINED)
     }
 
     PDFWriterDriver* pdfWriter = ObjectWrap::Unwrap<PDFWriterDriver>(args.This());
@@ -902,8 +902,8 @@ METHOD_RETURN_TYPE PDFWriterDriver::AppendPDFPagesFromPDF(const ARGS_TYPE& args)
 
     if(result.first != eSuccess)
     {
-		THROW_EXCEPTION("unable to append page, make sure it's fine");
-		SET_FUNCTION_RETURN_VALUE(UNDEFINED)
+        THROW_EXCEPTION("unable to append page, make sure it's fine");
+        SET_FUNCTION_RETURN_VALUE(UNDEFINED)
     }
 
     Local<Array> resultPageIDs = NEW_ARRAY((unsigned int)result.second.size());
@@ -918,8 +918,8 @@ METHOD_RETURN_TYPE PDFWriterDriver::AppendPDFPagesFromPDF(const ARGS_TYPE& args)
 
 PDFPageRange PDFWriterDriver::ObjectToPageRange(Local<Object> inObject)
 {
-	CREATE_ISOLATE_CONTEXT;
-	PDFPageRange pageRange;
+    CREATE_ISOLATE_CONTEXT;
+    PDFPageRange pageRange;
 
     if(inObject->Has(GET_CURRENT_CONTEXT, NEW_STRING("type")).FromJust() && inObject->Get(GET_CURRENT_CONTEXT, NEW_STRING("type")).ToLocalChecked()->IsNumber())
     {
@@ -957,20 +957,20 @@ PDFPageRange PDFWriterDriver::ObjectToPageRange(Local<Object> inObject)
 class MergeInterpageCallbackCaller : public DocumentContextExtenderAdapter
 {
 public:
-	EStatusCode OnAfterMergePageFromPage(
+    EStatusCode OnAfterMergePageFromPage(
                                          PDFPage* inTargetPage,
                                          PDFDictionary* inPageObjectDictionary,
                                          ObjectsContext* inPDFWriterObjectContext,
                                          DocumentContext* inPDFWriterDocumentContext,
                                          PDFDocumentHandler* inPDFDocumentHandler)
-	{
+    {
         if(!callback.IsEmpty())
         {
             const unsigned argc = 0;
             callback->Call(GET_CURRENT_CONTEXT, GET_CURRENT_CONTEXT->Global(), argc, NULL).ToLocalChecked();
         }
-		return PDFHummus::eSuccess;
-	}
+        return PDFHummus::eSuccess;
+    }
 
     bool IsValid(){return !callback.IsEmpty();}
 
@@ -980,7 +980,7 @@ public:
 METHOD_RETURN_TYPE PDFWriterDriver::MergePDFPagesToPage(const ARGS_TYPE& args)
 {
     CREATE_ISOLATE_CONTEXT;
-	CREATE_ESCAPABLE_SCOPE;
+    CREATE_ESCAPABLE_SCOPE;
 
     /*
         parameters are:
@@ -994,21 +994,21 @@ METHOD_RETURN_TYPE PDFWriterDriver::MergePDFPagesToPage(const ARGS_TYPE& args)
 
     if(args.Length() < 2)
     {
-		THROW_EXCEPTION("Too few arguments. Pass a page object, a path to pages source file or an IByteReaderWithPosition, and two optional: configuration object and callback function that will be called between pages merging");
-		SET_FUNCTION_RETURN_VALUE(UNDEFINED)
+        THROW_EXCEPTION("Too few arguments. Pass a page object, a path to pages source file or an IByteReaderWithPosition, and two optional: configuration object and callback function that will be called between pages merging");
+        SET_FUNCTION_RETURN_VALUE(UNDEFINED)
     }
 
     if(!pdfWriter->holder->IsPDFPageInstance(args[0]))
     {
-		THROW_EXCEPTION("Invalid arguments. First argument must be a page object");
-		SET_FUNCTION_RETURN_VALUE(UNDEFINED)
+        THROW_EXCEPTION("Invalid arguments. First argument must be a page object");
+        SET_FUNCTION_RETURN_VALUE(UNDEFINED)
     }
 
     if(!args[1]->IsString() &&
        !args[1]->IsObject())
     {
-		THROW_EXCEPTION("Invalid arguments. Second argument must be either an input stream or a path to a pages source file.");
-		SET_FUNCTION_RETURN_VALUE(UNDEFINED)
+        THROW_EXCEPTION("Invalid arguments. Second argument must be either an input stream or a path to a pages source file.");
+        SET_FUNCTION_RETURN_VALUE(UNDEFINED)
     }
 
     PDFPageDriver* page = ObjectWrap::Unwrap<PDFPageDriver>(args[0]->TO_OBJECT());
@@ -1053,7 +1053,7 @@ METHOD_RETURN_TYPE PDFWriterDriver::MergePDFPagesToPage(const ARGS_TYPE& args)
     }
     else
     {
-		ObjectByteReaderWithPosition proxy(args[1]->TO_OBJECT());
+        ObjectByteReaderWithPosition proxy(args[1]->TO_OBJECT());
         status = pdfWriter->mPDFWriter.MergePDFPagesToPage(page->GetPage(),
                                                            &proxy,
                                                            pageRange,
@@ -1066,8 +1066,8 @@ METHOD_RETURN_TYPE PDFWriterDriver::MergePDFPagesToPage(const ARGS_TYPE& args)
 
     if(status != eSuccess)
     {
-		THROW_EXCEPTION("unable to append to page, make sure source file exists");
-		SET_FUNCTION_RETURN_VALUE(UNDEFINED)
+        THROW_EXCEPTION("unable to append to page, make sure source file exists");
+        SET_FUNCTION_RETURN_VALUE(UNDEFINED)
     }
     SET_FUNCTION_RETURN_VALUE(args.This())
 }
@@ -1075,15 +1075,15 @@ METHOD_RETURN_TYPE PDFWriterDriver::MergePDFPagesToPage(const ARGS_TYPE& args)
 METHOD_RETURN_TYPE PDFWriterDriver::CreatePDFCopyingContext(const ARGS_TYPE& args)
 {
     CREATE_ISOLATE_CONTEXT;
-	CREATE_ESCAPABLE_SCOPE;
+    CREATE_ESCAPABLE_SCOPE;
 
     if( (args.Length() < 1  && args.Length() > 2) ||
         (!args[0]->IsString() && !args[0]->IsObject()) ||
         (args.Length() >= 2 && !args[1]->IsObject())
        )
     {
-		THROW_EXCEPTION("wrong arguments, pass a path to a PDF file to create copying context for or a stream object, and then an optional options object");
-		SET_FUNCTION_RETURN_VALUE(UNDEFINED)
+        THROW_EXCEPTION("wrong arguments, pass a path to a PDF file to create copying context for or a stream object, and then an optional options object");
+        SET_FUNCTION_RETURN_VALUE(UNDEFINED)
     }
 
     PDFWriterDriver* pdfWriter = ObjectWrap::Unwrap<PDFWriterDriver>(args.This());
@@ -1127,8 +1127,8 @@ METHOD_RETURN_TYPE PDFWriterDriver::CreatePDFCopyingContext(const ARGS_TYPE& arg
 
     if(!copyingContext)
     {
-		THROW_EXCEPTION("unable to create copying context. verify that the target is an existing PDF file");
-		SET_FUNCTION_RETURN_VALUE(UNDEFINED)
+        THROW_EXCEPTION("unable to create copying context. verify that the target is an existing PDF file");
+        SET_FUNCTION_RETURN_VALUE(UNDEFINED)
     }
 
     Local<Value> newInstance = pdfWriter->holder->GetNewDocumentCopyingContext(args);
@@ -1140,7 +1140,7 @@ METHOD_RETURN_TYPE PDFWriterDriver::CreatePDFCopyingContext(const ARGS_TYPE& arg
 METHOD_RETURN_TYPE PDFWriterDriver::CreateFormXObjectsFromPDF(const ARGS_TYPE& args)
 {
     CREATE_ISOLATE_CONTEXT;
-	CREATE_ESCAPABLE_SCOPE;
+    CREATE_ESCAPABLE_SCOPE;
 
     if(args.Length() < 1  ||
        args.Length() > 5 ||
@@ -1151,8 +1151,8 @@ METHOD_RETURN_TYPE PDFWriterDriver::CreateFormXObjectsFromPDF(const ARGS_TYPE& a
        (args.Length() == 5 && !args[4]->IsArray())
        )
     {
-		THROW_EXCEPTION("wrong arguments, pass a path to the file, and optionals - a box enumerator or actual 4 numbers box, a range object, a matrix for the form, array of object ids to copy in addition");
-		SET_FUNCTION_RETURN_VALUE(UNDEFINED)
+        THROW_EXCEPTION("wrong arguments, pass a path to the file, and optionals - a box enumerator or actual 4 numbers box, a range object, a matrix for the form, array of object ids to copy in addition");
+        SET_FUNCTION_RETURN_VALUE(UNDEFINED)
     }
 
     PDFWriterDriver* pdfWriter = ObjectWrap::Unwrap<PDFWriterDriver>(args.This());
@@ -1232,8 +1232,8 @@ METHOD_RETURN_TYPE PDFWriterDriver::CreateFormXObjectsFromPDF(const ARGS_TYPE& a
 
     if(result.first != eSuccess)
     {
-		THROW_EXCEPTION("unable to create forms from file. make sure the file exists, and that the input page range is valid (well, if you provided one..m'k?");
-		SET_FUNCTION_RETURN_VALUE(UNDEFINED)
+        THROW_EXCEPTION("unable to create forms from file. make sure the file exists, and that the input page range is valid (well, if you provided one..m'k?");
+        SET_FUNCTION_RETURN_VALUE(UNDEFINED)
     }
 
     Local<Array> resultFormIDs = NEW_ARRAY((unsigned int)result.second.size());
@@ -1249,15 +1249,15 @@ METHOD_RETURN_TYPE PDFWriterDriver::CreateFormXObjectsFromPDF(const ARGS_TYPE& a
 METHOD_RETURN_TYPE PDFWriterDriver::CreatePDFCopyingContextForModifiedFile(const ARGS_TYPE& args)
 {
     CREATE_ISOLATE_CONTEXT;
-	CREATE_ESCAPABLE_SCOPE;
+    CREATE_ESCAPABLE_SCOPE;
 
     PDFWriterDriver* pdfWriter = ObjectWrap::Unwrap<PDFWriterDriver>(args.This());
 
     PDFDocumentCopyingContext* copyingContext = pdfWriter->mPDFWriter.CreatePDFCopyingContextForModifiedFile();
     if(!copyingContext)
     {
-		THROW_EXCEPTION("unable to create copying context for modified file...possibly a file is not being modified by this writer...");
-		SET_FUNCTION_RETURN_VALUE(UNDEFINED)
+        THROW_EXCEPTION("unable to create copying context for modified file...possibly a file is not being modified by this writer...");
+        SET_FUNCTION_RETURN_VALUE(UNDEFINED)
     }
 
     Local<Value> newInstance = pdfWriter->holder->GetNewDocumentCopyingContext(args);
@@ -1268,7 +1268,7 @@ METHOD_RETURN_TYPE PDFWriterDriver::CreatePDFCopyingContextForModifiedFile(const
 METHOD_RETURN_TYPE PDFWriterDriver::CreatePDFTextString(const ARGS_TYPE& args)
 {
     CREATE_ISOLATE_CONTEXT;
-	CREATE_ESCAPABLE_SCOPE;
+    CREATE_ESCAPABLE_SCOPE;
     PDFWriterDriver* pdfWriter = ObjectWrap::Unwrap<PDFWriterDriver>(args.This());
 
     SET_FUNCTION_RETURN_VALUE(pdfWriter->holder->GetNewPDFTextString(args))
@@ -1278,7 +1278,7 @@ METHOD_RETURN_TYPE PDFWriterDriver::CreatePDFTextString(const ARGS_TYPE& args)
 METHOD_RETURN_TYPE PDFWriterDriver::CreatePDFDate(const ARGS_TYPE& args)
 {
     CREATE_ISOLATE_CONTEXT;
-	CREATE_ESCAPABLE_SCOPE;
+    CREATE_ESCAPABLE_SCOPE;
     PDFWriterDriver* pdfWriter = ObjectWrap::Unwrap<PDFWriterDriver>(args.This());
 
     SET_FUNCTION_RETURN_VALUE(pdfWriter->holder->GetNewPDFDate(args))
@@ -1293,7 +1293,7 @@ PDFWriter* PDFWriterDriver::GetWriter()
 METHOD_RETURN_TYPE PDFWriterDriver::GetImageDimensions(const ARGS_TYPE& args)
 {
     CREATE_ISOLATE_CONTEXT;
-	CREATE_ESCAPABLE_SCOPE;
+    CREATE_ESCAPABLE_SCOPE;
 
     if(args.Length() < 1 || args.Length() > 3 ||
        (!args[0]->IsString() && !args[0]->IsObject()) ||
@@ -1301,8 +1301,8 @@ METHOD_RETURN_TYPE PDFWriterDriver::GetImageDimensions(const ARGS_TYPE& args)
        (args.Length() >= 3 && !args[2]->IsObject())
        )
     {
-		THROW_EXCEPTION("wrong arguments, pass 1 to 3 arguments. a path to an image or a stream object, an optional image index (for multi-image files), and an options object");
-		SET_FUNCTION_RETURN_VALUE(UNDEFINED)
+        THROW_EXCEPTION("wrong arguments, pass 1 to 3 arguments. a path to an image or a stream object, an optional image index (for multi-image files), and an options object");
+        SET_FUNCTION_RETURN_VALUE(UNDEFINED)
     }
 
     PDFWriterDriver* pdfWriter = ObjectWrap::Unwrap<PDFWriterDriver>(args.This());
@@ -1344,19 +1344,19 @@ METHOD_RETURN_TYPE PDFWriterDriver::GetImageDimensions(const ARGS_TYPE& args)
 
 METHOD_RETURN_TYPE PDFWriterDriver::GetImagePagesCount(const ARGS_TYPE& args)
 {
-	CREATE_ISOLATE_CONTEXT;
-	CREATE_ESCAPABLE_SCOPE;
+    CREATE_ISOLATE_CONTEXT;
+    CREATE_ESCAPABLE_SCOPE;
 
     if(args.Length() < 1 || args.Length() > 2 ||
        !args[0]->IsString() ||
        (args.Length() >= 2 && !args[1]->IsObject())
        )
-	{
-		THROW_EXCEPTION("wrong arguments, pass 1 argument and an optional one. a path to an image, and an options object");
-		SET_FUNCTION_RETURN_VALUE(UNDEFINED)
-	}
+    {
+        THROW_EXCEPTION("wrong arguments, pass 1 argument and an optional one. a path to an image, and an options object");
+        SET_FUNCTION_RETURN_VALUE(UNDEFINED)
+    }
 
-	PDFWriterDriver* pdfWriter = ObjectWrap::Unwrap<PDFWriterDriver>(args.This());
+    PDFWriterDriver* pdfWriter = ObjectWrap::Unwrap<PDFWriterDriver>(args.This());
     PDFParsingOptions parsingOptions;
 
     if(args.Length() >= 2) {
@@ -1367,23 +1367,23 @@ METHOD_RETURN_TYPE PDFWriterDriver::GetImagePagesCount(const ARGS_TYPE& args)
         }
     }
 
-	unsigned long result = pdfWriter->mPDFWriter.GetImagePagesCount(*UTF_8_VALUE(args[0]->TO_STRING()),parsingOptions);
+    unsigned long result = pdfWriter->mPDFWriter.GetImagePagesCount(*UTF_8_VALUE(args[0]->TO_STRING()),parsingOptions);
 
-	SET_FUNCTION_RETURN_VALUE(NEW_NUMBER(result))
+    SET_FUNCTION_RETURN_VALUE(NEW_NUMBER(result))
 }
 
 METHOD_RETURN_TYPE PDFWriterDriver::GetImageType(const ARGS_TYPE& args) {
-	CREATE_ISOLATE_CONTEXT;
-	CREATE_ESCAPABLE_SCOPE;
+    CREATE_ISOLATE_CONTEXT;
+    CREATE_ESCAPABLE_SCOPE;
 
-	if (args.Length() != 1 ||
-		!args[0]->IsString())
-	{
-		THROW_EXCEPTION("wrong arguments, pass 1 argument. a path to an image");
-		SET_FUNCTION_RETURN_VALUE(UNDEFINED)
-	}
+    if (args.Length() != 1 ||
+        !args[0]->IsString())
+    {
+        THROW_EXCEPTION("wrong arguments, pass 1 argument. a path to an image");
+        SET_FUNCTION_RETURN_VALUE(UNDEFINED)
+    }
 
-	PDFWriterDriver* pdfWriter = ObjectWrap::Unwrap<PDFWriterDriver>(args.This());
+    PDFWriterDriver* pdfWriter = ObjectWrap::Unwrap<PDFWriterDriver>(args.This());
 
     PDFHummus::EHummusImageType imageType = pdfWriter->mPDFWriter.GetImageType(*UTF_8_VALUE(args[0]->TO_STRING()),0);
 
@@ -1419,15 +1419,15 @@ METHOD_RETURN_TYPE PDFWriterDriver::GetImageType(const ARGS_TYPE& args) {
 METHOD_RETURN_TYPE PDFWriterDriver::GetModifiedFileParser(const ARGS_TYPE& args)
 {
     CREATE_ISOLATE_CONTEXT;
-	CREATE_ESCAPABLE_SCOPE;
+    CREATE_ESCAPABLE_SCOPE;
 
     PDFWriterDriver* pdfWriter = ObjectWrap::Unwrap<PDFWriterDriver>(args.This());
 
     PDFParser* parser = &(pdfWriter->mPDFWriter.GetModifiedFileParser());
     if(!parser->GetTrailer()) // checking for the trailer should be a good indication to whether this parser is relevant
     {
-		THROW_EXCEPTION("unable to create modified parser...possibly a file is not being modified by this writer...");
-		SET_FUNCTION_RETURN_VALUE(UNDEFINED)
+        THROW_EXCEPTION("unable to create modified parser...possibly a file is not being modified by this writer...");
+        SET_FUNCTION_RETURN_VALUE(UNDEFINED)
     }
 
     Local<Value> newInstance = pdfWriter->holder->GetNewPDFReader(args);
@@ -1438,15 +1438,15 @@ METHOD_RETURN_TYPE PDFWriterDriver::GetModifiedFileParser(const ARGS_TYPE& args)
 METHOD_RETURN_TYPE PDFWriterDriver::GetModifiedInputFile(const ARGS_TYPE& args)
 {
     CREATE_ISOLATE_CONTEXT;
-	CREATE_ESCAPABLE_SCOPE;
+    CREATE_ESCAPABLE_SCOPE;
 
     PDFWriterDriver* pdfWriter = ObjectWrap::Unwrap<PDFWriterDriver>(args.This());
 
     InputFile* inputFile = &(pdfWriter->mPDFWriter.GetModifiedInputFile());
     if(!inputFile->GetInputStream())
     {
-		THROW_EXCEPTION("unable to create modified input file...possibly a file is not being modified by this writer...");
-		SET_FUNCTION_RETURN_VALUE(UNDEFINED)
+        THROW_EXCEPTION("unable to create modified input file...possibly a file is not being modified by this writer...");
+        SET_FUNCTION_RETURN_VALUE(UNDEFINED)
     }
 
     Local<Value> newInstance = pdfWriter->holder->GetNewInputFile(args);
@@ -1457,15 +1457,15 @@ METHOD_RETURN_TYPE PDFWriterDriver::GetModifiedInputFile(const ARGS_TYPE& args)
 METHOD_RETURN_TYPE PDFWriterDriver::GetOutputFile(const ARGS_TYPE& args)
 {
     CREATE_ISOLATE_CONTEXT;
-	CREATE_ESCAPABLE_SCOPE;
+    CREATE_ESCAPABLE_SCOPE;
 
     PDFWriterDriver* pdfWriter = ObjectWrap::Unwrap<PDFWriterDriver>(args.This());
 
     OutputFile* outputFile = &(pdfWriter->mPDFWriter.GetOutputFile());
     if(!outputFile->GetOutputStream())
     {
-		THROW_EXCEPTION("unable to get output file. probably pdf writing hasn't started, or the output is not to a file");
-		SET_FUNCTION_RETURN_VALUE(UNDEFINED)
+        THROW_EXCEPTION("unable to get output file. probably pdf writing hasn't started, or the output is not to a file");
+        SET_FUNCTION_RETURN_VALUE(UNDEFINED)
     }
 
     Local<Value> newInstance = pdfWriter->holder->GetNewOutputFile(args);
@@ -1476,7 +1476,7 @@ METHOD_RETURN_TYPE PDFWriterDriver::GetOutputFile(const ARGS_TYPE& args)
 METHOD_RETURN_TYPE PDFWriterDriver::RegisterAnnotationReferenceForNextPageWrite(const ARGS_TYPE& args)
 {
     CREATE_ISOLATE_CONTEXT;
-	CREATE_ESCAPABLE_SCOPE;
+    CREATE_ESCAPABLE_SCOPE;
 
     if(args.Length() != 1 ||
        !args[0]->IsNumber())
@@ -1530,13 +1530,13 @@ PDFHummus::EStatusCode PDFWriterDriver::OnPageWrite(
                         DictionaryContext* inPageDictionaryContext,
                         ObjectsContext* inPDFWriterObjectContext,
                         PDFHummus::DocumentContext* inDocumentContext) {
-	CREATE_ISOLATE_CONTEXT;
-	CREATE_ESCAPABLE_SCOPE;
+    CREATE_ISOLATE_CONTEXT;
+    CREATE_ESCAPABLE_SCOPE;
 
     Local<Object> params = NEW_OBJECT;
 
-	params->Set(GET_CURRENT_CONTEXT, NEW_SYMBOL("page"),this->holder->GetInstanceFor(inPage));
-	params->Set(GET_CURRENT_CONTEXT, NEW_SYMBOL("pageDictionaryContext"), this->holder->GetInstanceFor(inPageDictionaryContext));
+    params->Set(GET_CURRENT_CONTEXT, NEW_SYMBOL("page"),this->holder->GetInstanceFor(inPage));
+    params->Set(GET_CURRENT_CONTEXT, NEW_SYMBOL("pageDictionaryContext"), this->holder->GetInstanceFor(inPageDictionaryContext));
     return triggerEvent("OnPageWrite",params);
 }
 PDFHummus::EStatusCode PDFWriterDriver::OnResourcesWrite(
@@ -1545,12 +1545,12 @@ PDFHummus::EStatusCode PDFWriterDriver::OnResourcesWrite(
                         ObjectsContext* inPDFWriterObjectContext,
                         PDFHummus::DocumentContext* inDocumentContext) {
     CREATE_ISOLATE_CONTEXT;
-	CREATE_ESCAPABLE_SCOPE;
+    CREATE_ESCAPABLE_SCOPE;
 
     Local<Object> params = NEW_OBJECT;
 
-	params->Set(GET_CURRENT_CONTEXT, NEW_SYMBOL("resources"),this->holder->GetInstanceFor(inResources));
-	params->Set(GET_CURRENT_CONTEXT, NEW_SYMBOL("pageResourcesDictionaryContext"),this->holder->GetInstanceFor(inPageResourcesDictionaryContext));
+    params->Set(GET_CURRENT_CONTEXT, NEW_SYMBOL("resources"),this->holder->GetInstanceFor(inResources));
+    params->Set(GET_CURRENT_CONTEXT, NEW_SYMBOL("pageResourcesDictionaryContext"),this->holder->GetInstanceFor(inPageResourcesDictionaryContext));
     return triggerEvent("OnResourcesWrite",params);
 }
 
@@ -1560,12 +1560,12 @@ PDFHummus::EStatusCode PDFWriterDriver::OnResourceDictionaryWrite(
                         ObjectsContext* inPDFWriterObjectContext,
                         PDFHummus::DocumentContext* inDocumentContext) {
      CREATE_ISOLATE_CONTEXT;
-	CREATE_ESCAPABLE_SCOPE;
+    CREATE_ESCAPABLE_SCOPE;
 
     Local<Object> params = NEW_OBJECT;
 
-	params->Set(GET_CURRENT_CONTEXT, NEW_SYMBOL("resourceDictionaryName"),NEW_STRING(inResourceDictionaryName.c_str()));
-	params->Set(GET_CURRENT_CONTEXT, NEW_SYMBOL("resourceDictionary"),this->holder->GetInstanceFor(inResourceDictionary));
+    params->Set(GET_CURRENT_CONTEXT, NEW_SYMBOL("resourceDictionaryName"),NEW_STRING(inResourceDictionaryName.c_str()));
+    params->Set(GET_CURRENT_CONTEXT, NEW_SYMBOL("resourceDictionary"),this->holder->GetInstanceFor(inResourceDictionary));
     return triggerEvent("OnResourceDictionaryWrite",params);
 }
 
@@ -1598,17 +1598,17 @@ PDFHummus::EStatusCode PDFWriterDriver::OnTIFFImageXObjectWrite(
 }
 
 PDFHummus::EStatusCode PDFWriterDriver::triggerEvent(const std::string& inEventName, v8::Local<v8::Object> inParams) {
-	CREATE_ISOLATE_CONTEXT;
-	CREATE_ESCAPABLE_SCOPE;
+    CREATE_ISOLATE_CONTEXT;
+    CREATE_ESCAPABLE_SCOPE;
 
-	Local<Value> value = THIS_HANDLE->Get(GET_CURRENT_CONTEXT, NEW_STRING("triggerDocumentExtensionEvent")).ToLocalChecked();
+    Local<Value> value = THIS_HANDLE->Get(GET_CURRENT_CONTEXT, NEW_STRING("triggerDocumentExtensionEvent")).ToLocalChecked();
     if(value->IsUndefined())
         return PDFHummus::eFailure;
     Local<Function> func = Local<Function>::Cast(value);
     Local<Value> args[2];
     args[0] = NEW_STRING(inEventName.c_str());
     args[1] = inParams;
-	func->Call(GET_CURRENT_CONTEXT, THIS_HANDLE, 2, args).ToLocalChecked();
+    func->Call(GET_CURRENT_CONTEXT, THIS_HANDLE, 2, args).ToLocalChecked();
     return PDFHummus::eSuccess;
 }
 
@@ -1618,13 +1618,13 @@ PDFHummus::EStatusCode PDFWriterDriver::OnCatalogWrite(
                         DictionaryContext* inCatalogDictionaryContext,
                         ObjectsContext* inPDFWriterObjectContext,
                         PDFHummus::DocumentContext* inDocumentContext) {
-	CREATE_ISOLATE_CONTEXT;
-	CREATE_ESCAPABLE_SCOPE;
+    CREATE_ISOLATE_CONTEXT;
+    CREATE_ESCAPABLE_SCOPE;
 
     Local<Object> params = NEW_OBJECT;
 
     // this is the only important one
-	params->Set(GET_CURRENT_CONTEXT, NEW_SYMBOL("catalogDictionaryContext"),this->holder->GetInstanceFor(inCatalogDictionaryContext));
+    params->Set(GET_CURRENT_CONTEXT, NEW_SYMBOL("catalogDictionaryContext"),this->holder->GetInstanceFor(inCatalogDictionaryContext));
     return triggerEvent("OnCatalogWrite",params);
 }
 
