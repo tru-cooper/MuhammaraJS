@@ -228,7 +228,7 @@ jobs:
         uses: actions/cache@v5
         with:
           path: C:\OpenSSL-Win32
-          key: ${{ runner.os }}-openssl-win32-3_3_6
+          key: ${{ runner.os }}-openssl-win32-3_6_2
       - name: Install OpenSSL Win32
         if: ${{ matrix.os == 'windows-2022' && matrix.architecture == 'ia32' }}
         shell: powershell
@@ -237,7 +237,7 @@ jobs:
           if (Test-Path $opensslRoot -PathType Container) {
             Write-Host "Using cached OpenSSL at $opensslRoot"
           } else {
-            $opensslVersion = '3_3_6'
+            $opensslVersion = '3_6_2'
             $installerName = "Win32OpenSSL-$opensslVersion.exe"
             $downloadUrl = "https://slproweb.com/download/$installerName"
             $destination = Join-Path $env:RUNNER_TEMP $installerName
@@ -442,7 +442,7 @@ jobs:
         uses: actions/cache@v5
         with:
           path: C:\OpenSSL-Win32
-          key: ${{ runner.os }}-openssl-win32-3_3_6
+          key: ${{ runner.os }}-openssl-win32-3_6_2
       - name: Install OpenSSL Win32
         if: ${{ matrix.os == 'windows-2022' && matrix.architecture == 'ia32' }}
         shell: powershell
@@ -451,7 +451,7 @@ jobs:
           if (Test-Path $opensslRoot -PathType Container) {
             Write-Host "Using cached OpenSSL at $opensslRoot"
           } else {
-            $opensslVersion = '3_3_6'
+            $opensslVersion = '3_6_2'
             $installerName = "Win32OpenSSL-$opensslVersion.exe"
             $downloadUrl = "https://slproweb.com/download/$installerName"
             $destination = Join-Path $env:RUNNER_TEMP $installerName
