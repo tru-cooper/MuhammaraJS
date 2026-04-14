@@ -299,6 +299,21 @@ jobs:
           npm_config_python: python${{ matrix.python_version }}
           CFLAGS: ${{ matrix.extra_compile_flags }}
           CPPFLAGS: ${{ env.CPPFLAGS }} ${{ matrix.extra_compile_flags }}
+      - name: Copy OpenSSL DLLs (Windows)
+        if: ${{ matrix.os == 'windows-2022' }}
+        shell: pwsh
+        run: |
+          if (-not $env:OPENSSL_DIR) { return }
+          $binPath = Join-Path $env:OPENSSL_DIR 'bin'
+          if (-not (Test-Path $binPath)) { return }
+          $dest = Join-Path $env:GITHUB_WORKSPACE 'binding'
+          if (-not (Test-Path $dest)) { New-Item -ItemType Directory -Path $dest | Out-Null }
+          @('libcrypto-3.dll','libssl-3.dll') | ForEach-Object {
+            $src = Join-Path $binPath $_
+            if (Test-Path $src) {
+              Copy-Item $src $dest -Force
+            }
+          }
       - name: Inspect binary architectures (Windows)
         if: ${{ matrix.os == 'windows-2022' }}
         shell: bash
@@ -521,6 +536,21 @@ jobs:
           npm_config_msbuild_path: 'C:\Program Files\Microsoft Visual Studio\2022\Enterprise\MSBuild\Current\Bin\MSBuild.exe'
           CFLAGS: ${{ matrix.extra_compile_flags }}
           CPPFLAGS: ${{ env.CPPFLAGS }} ${{ matrix.extra_compile_flags }}
+      - name: Copy OpenSSL DLLs (Windows)
+        if: ${{ matrix.os == 'windows-2022' }}
+        shell: pwsh
+        run: |
+          if (-not $env:OPENSSL_DIR) { return }
+          $binPath = Join-Path $env:OPENSSL_DIR 'bin'
+          if (-not (Test-Path $binPath)) { return }
+          $dest = Join-Path $env:GITHUB_WORKSPACE 'binding'
+          if (-not (Test-Path $dest)) { New-Item -ItemType Directory -Path $dest | Out-Null }
+          @('libcrypto-3.dll','libssl-3.dll') | ForEach-Object {
+            $src = Join-Path $binPath $_
+            if (Test-Path $src) {
+              Copy-Item $src $dest -Force
+            }
+          }
       - run: npm run test
         if: ${{ matrix.target_architecture != 'arm64' }}
       - run: ./node_modules/.bin/node-pre-gyp package testpackage
