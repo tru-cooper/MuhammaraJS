@@ -301,7 +301,7 @@ jobs:
           CPPFLAGS: ${{ env.CPPFLAGS }} ${{ matrix.extra_compile_flags }}
       - name: Inspect binary architectures (Windows)
         if: ${{ matrix.os == 'windows-2022' }}
-        shell: pwsh
+        shell: bash
         run: |
           python - <<'PY'
           import os, struct
