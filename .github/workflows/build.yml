@@ -214,14 +214,43 @@ jobs:
           architecture: ${{ matrix.architecture_node }}
       - run: node --version
       - run: npm --version
-      - name: Configure OpenSSL (Windows)
-        if: ${{ matrix.os == 'windows-2022' }}
+      - name: Set OpenSSL path (Windows x64)
+        if: ${{ matrix.os == 'windows-2022' && matrix.architecture == 'x64' }}
         shell: powershell
         run: |
           $opensslRoot = 'C:\Program Files\OpenSSL'
           if (-not (Test-Path $opensslRoot -PathType Container)) {
-            Write-Error "Expected OpenSSL folder at $opensslRoot"
-            exit 1
+            throw "Expected OpenSSL folder at $opensslRoot"
+          }
+          Add-Content -Path $env:GITHUB_ENV -Value "OPENSSL_DIR=$opensslRoot"
+      - name: Restore OpenSSL Win32 cache
+        if: ${{ matrix.os == 'windows-2022' && matrix.architecture == 'ia32' }}
+        uses: actions/cache@v5
+        with:
+          path: C:\OpenSSL-Win32
+          key: ${{ runner.os }}-openssl-win32-3_3_6
+      - name: Install OpenSSL Win32
+        if: ${{ matrix.os == 'windows-2022' && matrix.architecture == 'ia32' }}
+        shell: powershell
+        run: |
+          $opensslRoot = 'C:\OpenSSL-Win32'
+          if (Test-Path $opensslRoot -PathType Container) {
+            Write-Host "Using cached OpenSSL at $opensslRoot"
+          } else {
+            $opensslVersion = '3_3_6'
+            $installerName = "Win32OpenSSL-$opensslVersion.exe"
+            $downloadUrl = "https://slproweb.com/download/$installerName"
+            $destination = Join-Path $env:RUNNER_TEMP $installerName
+            Write-Host "Downloading $downloadUrl to $destination"
+            Invoke-WebRequest -Uri $downloadUrl -OutFile $destination -UseBasicParsing
+            if (-not (Test-Path $destination -PathType Leaf)) {
+              throw "Failed to download $installerName"
+            }
+            $arguments = @('/silent','/verysilent','/sp-','/suppressmsgboxes',"/DIR=$opensslRoot")
+            Start-Process -FilePath $destination -ArgumentList $arguments -Wait
+          }
+          if (-not (Test-Path $opensslRoot -PathType Container)) {
+            throw "Expected OpenSSL folder at $opensslRoot after installation"
           }
           Add-Content -Path $env:GITHUB_ENV -Value "OPENSSL_DIR=$opensslRoot"
       - name: Configure OpenSSL (macOS)
@@ -399,14 +428,43 @@ jobs:
           echo "OPENSSL_DIR=$OPENSSL_PREFIX" >> $GITHUB_ENV
           echo "OPENSSL_INCLUDE_DIR=$OPENSSL_PREFIX/include" >> $GITHUB_ENV
           echo "OPENSSL_LIB_DIR=$OPENSSL_PREFIX/lib" >> $GITHUB_ENV
-      - name: Configure OpenSSL (Windows)
-        if: ${{ matrix.os == 'windows-2022' }}
+      - name: Set OpenSSL path (Windows x64)
+        if: ${{ matrix.os == 'windows-2022' && matrix.architecture == 'x64' }}
         shell: powershell
         run: |
           $opensslRoot = 'C:\Program Files\OpenSSL'
           if (-not (Test-Path $opensslRoot -PathType Container)) {
-            Write-Error "Expected OpenSSL folder at $opensslRoot"
-            exit 1
+            throw "Expected OpenSSL folder at $opensslRoot"
+          }
+          Add-Content -Path $env:GITHUB_ENV -Value "OPENSSL_DIR=$opensslRoot"
+      - name: Restore OpenSSL Win32 cache
+        if: ${{ matrix.os == 'windows-2022' && matrix.architecture == 'ia32' }}
+        uses: actions/cache@v5
+        with:
+          path: C:\OpenSSL-Win32
+          key: ${{ runner.os }}-openssl-win32-3_3_6
+      - name: Install OpenSSL Win32
+        if: ${{ matrix.os == 'windows-2022' && matrix.architecture == 'ia32' }}
+        shell: powershell
+        run: |
+          $opensslRoot = 'C:\OpenSSL-Win32'
+          if (Test-Path $opensslRoot -PathType Container) {
+            Write-Host "Using cached OpenSSL at $opensslRoot"
+          } else {
+            $opensslVersion = '3_3_6'
+            $installerName = "Win32OpenSSL-$opensslVersion.exe"
+            $downloadUrl = "https://slproweb.com/download/$installerName"
+            $destination = Join-Path $env:RUNNER_TEMP $installerName
+            Write-Host "Downloading $downloadUrl to $destination"
+            Invoke-WebRequest -Uri $downloadUrl -OutFile $destination -UseBasicParsing
+            if (-not (Test-Path $destination -PathType Leaf)) {
+              throw "Failed to download $installerName"
+            }
+            $arguments = @('/silent','/verysilent','/sp-','/suppressmsgboxes',"/DIR=$opensslRoot")
+            Start-Process -FilePath $destination -ArgumentList $arguments -Wait
+          }
+          if (-not (Test-Path $opensslRoot -PathType Container)) {
+            throw "Expected OpenSSL folder at $opensslRoot after installation"
           }
           Add-Content -Path $env:GITHUB_ENV -Value "OPENSSL_DIR=$opensslRoot"
       - name: Get npm cache directory
