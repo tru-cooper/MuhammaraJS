@@ -333,6 +333,10 @@ jobs:
             path = os.path.normpath(rel)
             print(f"{label}: {path} -> {pe_machine(path)}")
           PY
+      - name: Sanity load addon with Node
+        if: ${{ matrix.os == 'windows-2022' && matrix.target_architecture == 'ia32' }}
+        shell: pwsh
+        run: node -e "require('./binding/muhammara.node'); console.log('addon loaded in plain Node');"
       - name: Run test
         uses: coactions/setup-xvfb@90473c3ebc69533a1a6e0505c36511b69c8c3135
         with:
